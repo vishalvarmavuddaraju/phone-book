@@ -1,0 +1,194 @@
+:root {
+  color-scheme: dark;
+  --background: #0f172a;
+  --panel: #111827;
+  --panel-light: #1f2937;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --accent: #38bdf8;
+  --accent-strong: #0284c7;
+  --operator: #f59e0b;
+  --operator-strong: #d97706;
+  --danger: #fb7185;
+  --memory: #a78bfa;
+  --shadow: 0 24px 80px rgb(0 0 0 / 35%);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  align-items: center;
+  background:
+    radial-gradient(circle at top left, rgb(56 189 248 / 20%), transparent 32rem),
+    radial-gradient(circle at bottom right, rgb(245 158 11 / 18%), transparent 28rem),
+    var(--background);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.calculator {
+  background: linear-gradient(145deg, rgb(17 24 39 / 96%), rgb(15 23 42 / 96%));
+  border: 1px solid rgb(148 163 184 / 18%);
+  border-radius: 2rem;
+  box-shadow: var(--shadow);
+  max-width: 28rem;
+  overflow: hidden;
+  padding: 1.25rem;
+  width: min(100%, 28rem);
+}
+
+.display {
+  background: rgb(2 6 23 / 70%);
+  border: 1px solid rgb(148 163 184 / 12%);
+  border-radius: 1.5rem;
+  margin-bottom: 1rem;
+  min-height: 9.5rem;
+  padding: 1rem;
+}
+
+.top-row {
+  display: flex;
+  gap: 0.5rem;
+  min-height: 1.5rem;
+}
+
+.mode-pill {
+  background: rgb(56 189 248 / 15%);
+  border: 1px solid rgb(56 189 248 / 25%);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.25rem 0.55rem;
+}
+
+.hidden {
+  visibility: hidden;
+}
+
+.history {
+  color: var(--muted);
+  font-size: 1rem;
+  height: 1.5rem;
+  margin-top: 1rem;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.screen {
+  display: block;
+  font-size: clamp(2rem, 9vw, 3.6rem);
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-top: 0.35rem;
+  min-height: 4rem;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100%;
+}
+
+.controls {
+  display: grid;
+  gap: 0.65rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.key {
+  align-items: center;
+  background: var(--panel-light);
+  border: 0;
+  border-radius: 1rem;
+  color: var(--text);
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 1.05rem;
+  font-weight: 700;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0.8rem;
+  transition:
+    background 140ms ease,
+    transform 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.key:hover,
+.key:focus-visible {
+  background: #334155;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.key:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.utility {
+  background: rgb(251 113 133 / 16%);
+  color: var(--danger);
+}
+
+.function {
+  background: rgb(56 189 248 / 12%);
+  color: #7dd3fc;
+}
+
+.memory {
+  background: rgb(167 139 250 / 14%);
+  color: var(--memory);
+}
+
+.operator {
+  background: rgb(245 158 11 / 18%);
+  color: var(--operator);
+}
+
+.equals {
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  color: white;
+  grid-row: span 1;
+}
+
+.equals:hover,
+.equals:focus-visible {
+  background: linear-gradient(135deg, #7dd3fc, var(--accent-strong));
+}
+
+.wide {
+  grid-column: span 1;
+}
+
+@media (max-width: 30rem) {
+  body {
+    padding: 0.75rem;
+  }
+
+  .calculator {
+    border-radius: 1.25rem;
+    padding: 0.8rem;
+  }
+
+  .controls {
+    gap: 0.45rem;
+  }
+
+  .key {
+    border-radius: 0.85rem;
+    font-size: 0.95rem;
+    min-height: 3.1rem;
+    padding: 0.6rem;
+  }
+}
