@@ -1,15 +1,24 @@
-This Project is about the Phone Book where we can:
+# Scientific Calculator
 
-1)Add an entry
-2)Display the details
-3)Sort and display the details
-4)Delete the entries
-5)Exit
-This will add the entries with first name, last name and phone number. 
-This will display the all the details and we can display the specific detail by entering phone number or name. 
-This will sort the details according to the following conditions:
-•	Sort by first name: It will sort according to the First name of the people.
-•	Sort by last name: It will sort according to the last name of the people.
-•	Sort by Phone Number: It will sort according to the phone number of the people.
-This will delete the record while entering the specific phone number.
-This will exit the from the above options.
+A responsive, browser-based scientific calculator built with plain HTML, CSS, and JavaScript.
+
+## Run it
+
+Open `index.html` in a browser, or serve the repository with any static file server:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then visit `http://localhost:8000`.
+
+## Features
+
+- Basic arithmetic: add, subtract, multiply, divide, powers, parentheses, and percentages
+- Scientific functions: `sin`, `cos`, `tan`, `sqrt`, `ln`, `log`, `abs`, and `exp`
+- Constants: `π` and `e`
+- Degree/radian toggle for trigonometric calculations
+- Memory controls: `MC`, `MR`, `M+`, and `M-`
+- Keyboard support for digits, operators, parentheses, Enter, Backspace, Escape, and `p` for `π`
+
+The previous shell phonebook example is still available in `code.sh`.
